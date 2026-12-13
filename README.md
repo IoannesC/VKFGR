@@ -87,11 +87,3 @@ pnpm run build
 ```
 
 The GitHub Actions workflow (`.github/workflows/build.yml`) automatically builds the frontend and packages a Decky-ready `VKFGR-v.<version>.zip` on every push, tag (`v*`), or manual workflow run.
-
----
-
-## License
-
-Dual-licensed by **IoannesC** (see [LICENSE](LICENSE) for full terms):
-- **Decky Loader Plugin (`src/`, `main.py`, configs):** [MIT License](LICENSE).
-- **Pre-compiled Vulkan Layer (`bin/libvkfgr_layer.so`):** Proprietary — free for personal, non-commercial use.

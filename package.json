@@ -2,6 +2,24 @@
   "name": "decky-vkfgr",
   "version": "0.941",
   "description": "Decky Loader plugin for VKFGR v.0.941 native Linux Vulkan Frame Generation",
+  "author": "IoannesC",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IoannesC/VKFGR"
+  },
+  "homepage": "https://github.com/IoannesC/VKFGR",
+  "bugs": {
+    "url": "https://github.com/IoannesC/VKFGR/issues"
+  },
+  "keywords": [
+    "decky",
+    "plugin",
+    "vulkan",
+    "framegen",
+    "steam-deck",
+    "handheld"
+  ],
   "type": "module",
   "main": "dist/index.js",
   "scripts": {

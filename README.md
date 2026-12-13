@@ -77,7 +77,9 @@ sudo systemctl restart plugin_loader
 - **Visual Diagnostic Overlay:** Displays AMD pacing bars, scene-cut indicator, HSV optical flow visualization, and HUD mask.
 - **Generated / Real Split-Screen:** Live side-by-side comparison (generated frame on the left, real frame on the right).
 - **Bilingual Interface (Español / English):** Built-in language selector in **Advanced Settings → Interface** (saved automatically).
-
+- 
+[![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/H7Y22C7W3Y)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/ioannesc)
 ---
 
 ## Building from This Repository

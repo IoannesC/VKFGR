@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>VKFGR v.0.940</h1>
+  <h1>VKFGR v.0.941</h1>
   <p><b>Hardware-Agnostic Native Linux Vulkan Frame Generation Plugin for Decky Loader</b></p>
 </div>
 
@@ -15,7 +15,7 @@
 ### Option 1: One-Line Terminal Install (Recommended)
 
 ```bash
-curl -L https://github.com/IoannesC/VKFGR/releases/latest/download/VKFGR-v.0.940.zip -o /tmp/vkfgr-plugin.zip && \
+curl -L https://github.com/IoannesC/VKFGR/releases/latest/download/VKFGR-v.0.941.zip -o /tmp/vkfgr-plugin.zip && \
 sudo unzip -o /tmp/vkfgr-plugin.zip -d ~/homebrew/plugins && \
 rm /tmp/vkfgr-plugin.zip && \
 sudo systemctl restart plugin_loader
@@ -23,7 +23,7 @@ sudo systemctl restart plugin_loader
 
 ### Option 2: Install from ZIP in Decky Loader
 
-1. Download `VKFGR-v.0.940.zip` from [GitHub Releases](https://github.com/IoannesC/VKFGR/releases/latest).
+1. Download `VKFGR-v.0.941.zip` from [GitHub Releases](https://github.com/IoannesC/VKFGR/releases/latest).
 2. In Gaming Mode, open **Decky Loader → Settings → Developer → Install Plugin from ZIP**.
 3. Select the downloaded ZIP file.
 

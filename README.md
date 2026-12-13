@@ -3,6 +3,10 @@
   <p><b>Hardware-Agnostic Native Linux Vulkan Frame Generation Plugin for Decky Loader</b></p>
 </div>
 
+<img width="400" height="600" alt="Captura de pantalla_20261213_154922" src="https://github.com/user-attachments/assets/91389c8a-fa96-4fe6-92e5-43aade2613ce" />
+
+
+
 **VKFGR** is a native Linux Vulkan frame generation layer and Decky Loader plugin designed for SteamOS, Bazzite, CachyOS, and Linux handhelds (Steam Deck, Legion Go, ROG Ally, etc.). It generates intermediate frames directly at the Vulkan presentation layer—working across Steam, Proton, native Vulkan, and Unifideck games without needing per-game launch options or proprietary Windows DLLs.
 
 > **Disclaimer**

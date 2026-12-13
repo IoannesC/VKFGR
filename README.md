@@ -4,9 +4,20 @@ Hardware-agnostic native Linux Vulkan Frame Generation plugin for SteamOS / Deck
 
 ## Installation
 
-1. Download the latest `VKFGR-v.0.940.zip` from GitHub Releases (or Actions artifacts).
+### Option 1: One-Line Terminal Install (Recommended)
+
+```bash
+curl -L https://github.com/IoannesC/VKFGR/releases/latest/download/VKFGR-v.0.940.zip -o /tmp/vkfgr-plugin.zip && \
+sudo unzip -o /tmp/vkfgr-plugin.zip -d ~/homebrew/plugins && \
+rm /tmp/vkfgr-plugin.zip && \
+sudo systemctl restart plugin_loader
+```
+
+### Option 2: Install from ZIP in Decky Loader
+
+1. Download the latest `VKFGR-v.0.940.zip` from [GitHub Releases](https://github.com/IoannesC/VKFGR/releases/latest).
 2. In Gaming Mode, open **Decky Loader → Settings → Developer → Install Plugin from ZIP**.
-3. Select the ZIP file.
+3. Select the downloaded ZIP file.
 
 ## Building from this repository
 

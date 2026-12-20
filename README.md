@@ -119,3 +119,10 @@ pnpm run build
 ```
 
 The GitHub Actions workflow (`.github/workflows/build.yml`) automatically builds the frontend and packages a Decky-ready `VKFGR-v.<version>.zip` on every push, tag (`v*`), or manual workflow run.
+
+## Credits & Acknowledgments
+
+This project is based on and inspired by the outstanding work of the Decky Loader community and Linux / Lenovo Legion Go tool developers:
+
+- **[OptiScaler](https://github.com)** for the use of OptiScaler. 
+- **[Decky Framegen](https://github.com)** by [xXJSONDeruloXx](https://github.com) for the OptiScaler injection structure and the respective LeGO Suite module.

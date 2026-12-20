@@ -81,7 +81,6 @@ sudo systemctl restart plugin_loader
 [![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/H7Y22C7W3Y)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/ioannesc)
 ---
-
 ## Building from This Repository
 
 This repository includes the pre-compiled Vulkan layer binary (`bin/libvkfgr_layer.so`) and the open-source Decky Loader plugin frontend/backend.

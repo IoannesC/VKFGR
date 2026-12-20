@@ -28,6 +28,13 @@ It also includes the injection of LSFG VK commands, which serves as an additiona
 
 </details>
 
+
+## Feedback and Game Testing:
+
+Feel free to share your experience using it with specific games in the following section: https://github.com/IoannesC/VKFGR/discussions/1
+
+Doing so would be a great help in continuing to improve the project.
+
 ## GPU Budget:
 
 Depending on the resolution and the capabilities of your graphics card, a varying number of frames will be generated.

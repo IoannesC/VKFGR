@@ -14,7 +14,7 @@
 
 ---
 <details>
-<summary><b>Whats new in V.0.953</b></summary>
+<summary><b>What's New in V.0.953</b></summary>
 
 The frame generation algorithms have been improved, and the shaders—specifically those for optical flow, occlusions, and synthesis—have been refined. It is an ongoing process, and the current level of testing is still quite limited (only about 12 games tested so far); however, while the underlying logic is solid, the testing phase allows for continuous improvements to the generation process.
 

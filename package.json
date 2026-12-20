@@ -1,7 +1,7 @@
 {
   "name": "decky-vkfgr",
-  "version": "0.941",
-  "description": "Decky Loader plugin for VKFGR v.0.941 native Linux Vulkan Frame Generation",
+  "version": "0.953",
+  "description": "Decky Loader plugin for VKFGR v.0.953 native Linux Vulkan Frame Generation",
   "author": "IoannesC",
   "license": "MIT",
   "repository": {
@@ -32,5 +32,8 @@
     "react": "^18.2.0",
     "rollup": "^4.0.0",
     "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "react-icons": "^4.4.0"
   }
 }

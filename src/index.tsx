@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { callable, definePlugin } from "@decky/api";
+import OptiscalerInjectorTab from "./optiscaler/OptiscalerInjectorTab";
 import {
   ButtonItem,
   DialogButton,
@@ -145,6 +146,14 @@ const reinstallLayerRpc = callable<[], { ok: boolean; layer_installed: boolean }
 const uninstallLayerRpc = callable<[], { ok: boolean; layer_installed: boolean }>(
   "uninstall_layer"
 );
+const triggerArtifactDiagRpc = callable<
+  [count: number, interval_ms: number],
+  { ok: boolean; samples_requested: number; interval_ms: number; diag_dir: string }
+>("trigger_artifact_diag");
+const getDiagStatusRpc = callable<
+  [],
+  { armed: boolean; done: boolean; samples: number; total_samples: number; session_dir: string }
+>("get_diag_status");
 
 function detectRunningApp(): { appId: string; appName: string } {
   try {
@@ -179,7 +188,7 @@ function VkfgrIcon() {
 }
 
 function VkfgrPanel() {
-  const [activeTab, setActiveTab] = useState<"main" | "advanced">("main");
+  const [activeTab, setActiveTab] = useState<"main" | "advanced" | "optiscaler">("main");
   const [{ appId, appName }, setRunningApp] = useState(detectRunningApp);
   const [layerInstalled, setLayerInstalled] = useState<boolean>(true);
   const [captureMode, setCaptureMode] = useState<"auto" | "manual">("auto");
@@ -188,6 +197,7 @@ function VkfgrPanel() {
   const [profile, setProfile] = useState<VkfgrProfile>(DEFAULT_PROFILE);
   const [telemetry, setTelemetry] = useState<VkfgrTelemetry>({ active: false });
   const [statusMsg, setStatusMsg] = useState<string>("");
+  const [diagStatus, setDiagStatus] = useState<string>("");
 
   const effectiveAppId = appId || (telemetry.active && telemetry.app_id ? telemetry.app_id : "");
   const effectiveAppName =
@@ -301,6 +311,47 @@ function VkfgrPanel() {
     );
   };
 
+  const handleCaptureArtifactBurst = async () => {
+    setDiagStatus(
+      en
+        ? "Arming 10s capture (20 samples @ 0.5s)... Return to game!"
+        : "Activando captura de 10s (20 muestras)... ¡Vuelve al juego!"
+    );
+    const res = await triggerArtifactDiagRpc(20, 500);
+    if (!res?.ok) {
+      setDiagStatus(en ? "Failed to arm diagnostic capture" : "Error al activar captura");
+      return;
+    }
+    let ticks = 0;
+    const poll = setInterval(async () => {
+      ticks += 1;
+      const st = await getDiagStatusRpc();
+      if (st?.done) {
+        clearInterval(poll);
+        setDiagStatus(
+          en
+            ? `Done! ${st.samples} samples saved in ${st.session_dir}`
+            : `¡Listo! ${st.samples} muestras en ${st.session_dir}`
+        );
+      } else if (st?.armed) {
+        setDiagStatus(
+          en
+            ? "Waiting for active game (FG >= 2x)..."
+            : "Esperando juego activo (FG >= 2x)..."
+        );
+      } else if ((st?.samples ?? 0) > 0) {
+        setDiagStatus(
+          en
+            ? `Capturing ${st.samples}/${st.total_samples || 20} samples...`
+            : `Capturando ${st.samples}/${st.total_samples || 20} muestras...`
+        );
+      }
+      if (ticks >= 25) {
+        clearInterval(poll);
+      }
+    }, 1000);
+  };
+
   const isGenerating =
     telemetry.active && telemetry.enabled && (telemetry.active_multiplier ?? 1) >= 2;
 
@@ -372,6 +423,28 @@ function VkfgrPanel() {
               }}
             >
               {en ? "Advanced Settings" : "Ajustes Avanzados"}
+            </DialogButton>
+            <DialogButton
+              className="vkfgr-tab-btn"
+              onClick={() => setActiveTab("optiscaler")}
+              style={{
+                flex: 1,
+                minWidth: 0,
+                padding: "8px 10px",
+                fontSize: "12px",
+                fontWeight: activeTab === "optiscaler" ? 700 : 500,
+                color: "#ffffff",
+                background:
+                  activeTab === "optiscaler"
+                    ? "color-mix(in srgb, var(--gpSystemAccent, var(--gpColor-Blue, #1a9fff)) 38%, transparent)"
+                    : "rgba(255, 255, 255, 0.08)",
+                border:
+                  activeTab === "optiscaler"
+                    ? "1px solid var(--gpSystemAccent, var(--gpColor-Blue, #1a9fff))"
+                    : "1px solid rgba(255, 255, 255, 0.12)",
+              }}
+            >
+              Optiscaler Injector
             </DialogButton>
           </Focusable>
         </PanelSectionRow>
@@ -573,6 +646,8 @@ function VkfgrPanel() {
             ) : null}
           </PanelSection>
         </>
+      ) : activeTab === "optiscaler" ? (
+        <OptiscalerInjectorTab />
       ) : (
         <>
           {/* AJUSTES AVANZADOS TAB */}
@@ -1013,6 +1088,21 @@ function VkfgrPanel() {
                 onChange={(val) => applyPatch({ split_screen: val })}
               />
             </PanelSectionRow>
+
+            <PanelSectionRow>
+              <ButtonItem
+                layout="below"
+                onClick={handleCaptureArtifactBurst}
+                description={
+                  diagStatus ||
+                  (en
+                    ? "Captures 20 triplets across 10s (prev, curr, generated + flow/HUD) to ~/.config/vkfgr/diag/latest"
+                    : "Captura 20 tríos durante 10s (prev, curr, generado + flujo/HUD) en ~/.config/vkfgr/diag/latest")
+                }
+              >
+                {en ? "Capture Artifact Test (10s)" : "Capturar Test de Artefactos (10s)"}
+              </ButtonItem>
+            </PanelSectionRow>
           </PanelSection>
 
           <PanelSection title={en ? "Interface" : "Interfaz"}>
@@ -1041,7 +1131,7 @@ function VkfgrPanel() {
 
 export default definePlugin(() => ({
   name: "VKFGR",
-  titleView: <div className={staticClasses.Title}>VKFGR v.0.941</div>,
+  titleView: <div className={staticClasses.Title}>VKFGR v.0.953</div>,
   content: <VkfgrPanel />,
   icon: <VkfgrIcon />,
 }));

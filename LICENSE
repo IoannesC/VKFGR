@@ -1,15 +1,17 @@
-BSD 3-Clause License
-Copyright (c) 2024, Kurt Himebauch (JSON Derulo)
-
-VKFGR Decky Plugin — Dual License
+VKFGR - Licensing by Component
 Copyright (c) 2026 IoannesC
 
+This repository contains components under three different licenses.
+Each component is governed only by the license listed for it below.
+
 ================================================================================
-1. Decky Loader Plugin Source Code — MIT License
+1. Decky Loader Plugin Source Code - MIT License
 ================================================================================
 
 The Decky Loader plugin frontend, backend, and build scripts in this repository
 (all files EXCEPT `bin/libvkfgr_layer.so`) are licensed under the MIT License:
+
+Copyright (c) 2026 IoannesC
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -30,7 +32,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-2. Pre-compiled Vulkan Layer Binary (`bin/libvkfgr_layer.so`) — Proprietary
+2. Pre-compiled Vulkan Layer Binary (`bin/libvkfgr_layer.so`) - Proprietary
 ================================================================================
 
 Copyright (c) 2026 IoannesC. All rights reserved.
@@ -48,3 +50,39 @@ Without prior written permission from the copyright holder, you may NOT:
 THE BINARY IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR
 OTHER LIABILITY ARISING FROM ITS USE.
+
+================================================================================
+3. Portions Derived from Third-Party Work - BSD 3-Clause License
+================================================================================
+
+Portions of this repository are derived from work by Kurt Himebauch
+(JSON Derulo) and remain subject to the following license:
+
+BSD 3-Clause License
+
+Copyright (c) 2024, Kurt Himebauch (JSON Derulo)
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

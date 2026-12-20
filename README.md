@@ -3,8 +3,9 @@
   <p><b>Hardware-Agnostic Native Linux Vulkan Frame Generation Plugin for Decky Loader</b></p>
 </div>
 
-<img width="400" height="600" alt="Captura de pantalla_20261213_154922" src="https://github.com/user-attachments/assets/91389c8a-fa96-4fe6-92e5-43aade2613ce" />
-<img width="400" height="600" alt="Captura de pantalla_20261213_155140" src="https://github.com/user-attachments/assets/43359cfd-4d1d-461c-a7f7-6845d3c6b24d" />
+<img width="400" height="600" alt="Captura de pantalla_20261220_040851" src="https://github.com/user-attachments/assets/f3ac8ee2-c659-435f-94b8-d800853647e5" />
+<img width="400" height="600" alt="Captura de pantalla_20261220_040931" src="https://github.com/user-attachments/assets/9346a232-79ac-44c0-b902-399f0a390aa6" />
+
 
 **VKFGR** is a native Linux Vulkan frame generation layer and Decky Loader plugin designed for SteamOS, Bazzite, CachyOS, and Linux handhelds (Steam Deck, Legion Go, ROG Ally, etc.). It generates intermediate frames directly at the Vulkan presentation layer—working across Steam, Proton, native Vulkan, and Unifideck games without needing per-game launch options or proprietary Windows DLLs.
 
@@ -12,6 +13,20 @@
 > Use of this software is at the user's own risk. It is provided without warranty of any kind. No direct or indirect affiliation with Valve, Steam, AMD, NVIDIA, or any other trademark holder.
 
 ---
+<details>
+<summary><b>Whats new in V.0.953</b></summary>
+
+The frame generation algorithms have been improved, and the shaders—specifically those for optical flow, occlusions, and synthesis—have been refined. It is an ongoing process, and the current level of testing is still quite limited (only about 12 games tested so far); however, while the underlying logic is solid, the testing phase allows for continuous improvements to the generation process.
+
+The "Optiscaler Injector" from a parallel project (https://github.com/IoannesC/Lego-Suite) has been integrated to provide more options for frame generation and upscaling. I believe this is a great addition: if you aren't satisfied with the quality of VKFGR, you now have alternative options available. Everything is accessible with a single click, as the project’s core philosophy is ease of use. With the latest official versions of Optiscaler and FSR mods.
+
+It detects games installed from alternative stores via Unifideck and NonSteamLaunchers, as well as games added manually.
+
+It identifies Unreal Engine 5 binaries to ensure proper optiscaller patching.
+
+It also includes the injection of LSFG VK commands, which serves as an additional, alternative method for frame generation.
+
+</details>
 
 ## Installation
 

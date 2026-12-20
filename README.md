@@ -18,7 +18,7 @@
 
 The frame generation algorithms have been improved, and the shaders—specifically those for optical flow, occlusions, and synthesis—have been refined. It is an ongoing process, and the current level of testing is still quite limited (only about 12 games tested so far); however, while the underlying logic is solid, the testing phase allows for continuous improvements to the generation process.
 
-The "Optiscaler Injector" from a parallel project (https://github.com/IoannesC/Lego-Suite) has been integrated to provide more options for frame generation and upscaling. I believe this is a great addition: if you aren't satisfied with the quality of VKFGR, you now have alternative options available. Everything is accessible with a single click, as the project’s core philosophy is ease of use. With the latest official versions of Optiscaler and FSR mods.
+Integrated the OptiScaler Injector from Lego-Suite, complete with the latest official OptiScaler and FSR mods. Since no single frame generation method fits every game engine, you now have one-click flexibility to pick the best upscaling and framegen pipeline for each title.
 
 It detects games installed from alternative stores via Unifideck and NonSteamLaunchers, as well as games added manually.
 

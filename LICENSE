@@ -1,7 +1,7 @@
 VKFGR - Licensing by Component
 Copyright (c) 2026 IoannesC
 
-This repository contains components under three different licenses.
+This repository contains components under different licenses.
 Each component is governed only by the license listed for it below.
 
 ================================================================================
@@ -9,7 +9,8 @@ Each component is governed only by the license listed for it below.
 ================================================================================
 
 The Decky Loader plugin frontend, backend, and build scripts in this repository
-(all files EXCEPT `bin/libvkfgr_layer.so`) are licensed under the MIT License:
+(all files EXCEPT the pre-compiled binaries described in Section 2) are
+licensed under the MIT License:
 
 Copyright (c) 2026 IoannesC
 
@@ -32,8 +33,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ================================================================================
-2. Pre-compiled Vulkan Layer Binary (`bin/libvkfgr_layer.so`) - Proprietary
+2. Pre-compiled Binaries
 ================================================================================
+
+--------------------------------------------------------------------------------
+2.1 VKFGR Vulkan Layer Binary (`bin/libvkfgr_layer.so`) - Proprietary
+--------------------------------------------------------------------------------
 
 Copyright (c) 2026 IoannesC. All rights reserved.
 
@@ -51,11 +56,68 @@ THE BINARY IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR
 OTHER LIABILITY ARISING FROM ITS USE.
 
+--------------------------------------------------------------------------------
+2.2 Third-Party Binaries Included in the Injector - Third-Party Licenses
+--------------------------------------------------------------------------------
+
+The Injector includes the following pre-compiled binaries created by third
+parties. They are NOT licensed under Section 1 or Section 2.1. Copyright in
+each belongs to its respective authors, and each remains subject to the license
+terms under which its authors distribute it. The restrictions in Section 2.1
+apply only to `bin/libvkfgr_layer.so` and do not claim ownership of, or limit
+rights granted by the original authors in, any binary listed here. The notices
+and license texts for these binaries are provided in Section 4 of this file.
+
+a) OptiScaler
+   Files: OptiScaler_0.10.0-pre1.20260622_135940.dll
+          Optiscaler_0.9.5-final.20261116.7z
+   Author: OptiScaler contributors
+   Source: https://github.com/optiscaler/OptiScaler
+   License: GNU General Public License v3.0 (see Section 4.1)
+
+b) OptiPatcher
+   File: OptiPatcher_rolling.asi
+   Author: OptiScaler contributors
+   Source: https://github.com/optiscaler/OptiPatcher
+   License: MIT License (see Section 4.2)
+
+c) AMD FidelityFX Upscaler
+   File: amd_fidelityfx_upscaler_dx12.dll
+   Author: Advanced Micro Devices, Inc. ("AMD")
+   Source: https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK
+   License: MIT License (see Section 4.3)
+
+d) AMD and Valve runtime libraries
+   Files: amdxc64.dll
+          amdxcffx64.dll
+          amdxcffx64_valve_2.3.0.2913.dll
+   Authors: Advanced Micro Devices, Inc. ("AMD"); Valve Corporation for the
+   Proton shim and the "valve" build
+   Also distributed with: Decky Framegen
+   (https://github.com/xXJSONDeruloXx/Decky-Framegen)
+   License: No open-source license has been identified for these files
+   (see Section 4.4)
+
+Where the license of any third-party binary above is more restrictive than the
+terms of this repository, the third-party license prevails for that binary.
+These binaries are distributed alongside, and are separate from, the VKFGR
+Vulkan layer binary. They are mere aggregation and are not combined into
+`bin/libvkfgr_layer.so`.
+
+AMD, FidelityFX, OptiScaler, Valve and all other names and marks are the
+property of their respective owners. This project is not affiliated with,
+endorsed by, or sponsored by any of them.
+
+ALL THIRD-PARTY BINARIES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+THE AUTHOR OF THIS REPOSITORY MAKES NO WARRANTY REGARDING THEM AND ACCEPTS NO
+LIABILITY ARISING FROM THEIR USE.
+
 ================================================================================
-3. Portions Derived from Third-Party Work - BSD 3-Clause License
+3. Portions Derived from Decky Framegen - BSD 3-Clause License
 ================================================================================
 
-Portions of this repository are derived from work by Kurt Himebauch
+Portions of this repository are derived from Decky Framegen
+(https://github.com/xXJSONDeruloXx/Decky-Framegen) by Kurt Himebauch
 (JSON Derulo) and remain subject to the following license:
 
 BSD 3-Clause License
@@ -86,3 +148,95 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+================================================================================
+4. Third-Party Notices
+================================================================================
+
+The following notices and license texts apply to the third-party binaries
+listed in Section 2.2.
+
+--------------------------------------------------------------------------------
+4.1 OptiScaler - GNU General Public License v3.0
+--------------------------------------------------------------------------------
+
+OptiScaler is Copyright (c) OptiScaler contributors and is licensed under the
+GNU General Public License, version 3 (GPL-3.0). This repository redistributes
+unmodified OptiScaler binaries.
+
+The complete text of the GPL-3.0 is provided in `LICENSES/GPL-3.0.txt` and is
+also available at https://www.gnu.org/licenses/gpl-3.0.txt.
+
+Corresponding source code: the complete source code for the OptiScaler versions
+included in this repository is available at
+https://github.com/optiscaler/OptiScaler (see the release tags matching the
+included versions). For three years from the date of distribution, the author
+of this repository will also provide the corresponding source code on request
+through the issue tracker of this repository.
+
+OptiScaler is distributed WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+--------------------------------------------------------------------------------
+4.2 OptiPatcher - MIT License
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2025 OptiScaler
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+4.3 AMD FidelityFX Upscaler - MIT License
+--------------------------------------------------------------------------------
+
+Copyright (C) 2022-2025 Advanced Micro Devices, Inc. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+4.4 AMD and Valve Runtime Libraries (amdxc64.dll, amdxcffx64.dll,
+    amdxcffx64_valve_2.3.0.2913.dll)
+--------------------------------------------------------------------------------
+
+These files are components of AMD and Valve Corporation. They are also
+distributed with Decky Framegen
+(https://github.com/xXJSONDeruloXx/Decky-Framegen) and are included here only
+for interoperability with the Injector. No open-source license has been
+identified for them, and nothing in this repository grants any license or
+right in them. All rights in these files are reserved by their respective
+owners, and any use or redistribution of them is subject to the terms set by
+those owners.

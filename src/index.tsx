@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { callable, definePlugin } from "@decky/api";
 import OptiscalerInjectorTab from "./optiscaler/OptiscalerInjectorTab";
+import { setForcedLanguage } from "./i18n/i18n";
 import {
   ButtonItem,
   DialogButton,
@@ -217,7 +218,9 @@ function VkfgrPanel() {
       if (res) {
         setLayerInstalled(res.layer_installed);
         setCaptureMode(res.capture_mode);
-        setLanguage(res.language === "en" ? "en" : "es");
+        const lang = res.language === "en" ? "en" : "es";
+        setLanguage(lang);
+        setForcedLanguage(lang);
         setHasGameProfile(res.has_game_profile);
         setProfile(res.profile);
         setTelemetry(res.telemetry || { active: false });
@@ -259,9 +262,11 @@ function VkfgrPanel() {
 
   const handleLanguageChange = async (nextLang: "es" | "en") => {
     setLanguage(nextLang);
+    setForcedLanguage(nextLang);
     const res = await setLanguageRpc(nextLang);
     if (res?.ok) {
       setLanguage(res.language);
+      setForcedLanguage(res.language);
     }
   };
 

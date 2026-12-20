@@ -28,6 +28,12 @@ It also includes the injection of LSFG VK commands, which serves as an additiona
 
 </details>
 
+## GPU Budget:
+
+Depending on the resolution and the capabilities of your graphics card, a varying number of frames will be generated.
+
+To avoid overloading the system—especially when using high resolutions on modest hardware—it is possible that no frames will be generated at all. Resolutions of 720p, 800p, and 1080p are ideal for achieving effective frame generation on APUs and integrated graphics.
+
 ## Installation
 
 ### Option 1: One-Line Terminal Install (Recommended)

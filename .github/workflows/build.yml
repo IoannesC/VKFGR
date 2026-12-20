@@ -41,10 +41,10 @@ jobs:
           ZIP_NAME="VKFGR-v.${VERSION}.zip"
           echo "zip_name=${ZIP_NAME}" >> "$GITHUB_OUTPUT"
 
-          mkdir -p staging/VKFGR/dist staging/VKFGR/bin
+          mkdir -p staging/VKFGR/dist
           cp plugin.json package.json main.py LICENSE README.md staging/VKFGR/
           cp dist/index.js staging/VKFGR/dist/
-          cp bin/libvkfgr_layer.so staging/VKFGR/bin/
+          cp -r bin assets py_modules staging/VKFGR/
           chmod 755 staging/VKFGR/bin/libvkfgr_layer.so
 
           (cd staging && zip -r "../${ZIP_NAME}" VKFGR)

@@ -124,5 +124,5 @@ The GitHub Actions workflow (`.github/workflows/build.yml`) automatically builds
 
 This project is based on and inspired by the outstanding work of the Decky Loader community and Linux / Lenovo Legion Go tool developers:
 
-- **[OptiScaler](https://github.com)** for the use of OptiScaler. 
-- **[Decky Framegen](https://github.com)** by [xXJSONDeruloXx](https://github.com) for the OptiScaler injection structure and the respective LeGO Suite module.
+- **[OptiScaler](https://github.com/optiscaler/OptiScaler)** for the use of OptiScaler. 
+- **[Decky Framegen](https://github.com/xXJSONDeruloXx/Decky-Framegen)** by [xXJSONDeruloXx](https://github.com/xXJSONDeruloXx) for the OptiScaler injection structure and the respective LeGO Suite module.

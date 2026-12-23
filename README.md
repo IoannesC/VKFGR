@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>VKFGR v.0.953</h1>
+  <h1>VKFGR v.0.960</h1>
   <p><b>Hardware-Agnostic Native Linux Vulkan Frame Generation Plugin for Decky Loader</b></p>
 </div>
 
@@ -13,6 +13,16 @@
 > Use of this software is at the user's own risk. It is provided without warranty of any kind. No direct or indirect affiliation with Valve, Steam, AMD, NVIDIA, or any other trademark holder.
 
 ---
+<details open>
+<summary><b>What's New in V.0.960</b></summary>
+
+- **Eliminated 50% grey ghost bands on high-contrast moving silhouettes & bright lamps** (`synthesize_frame.comp`, `synthesize_multiframe.comp`): refined the local illumination jump guard (`flashKeepMid`) so moving dark foreground geometry against bright sky or moving saturated ceiling lamps never trigger false flash-blend ghosting.
+- **Solid foreground/background layer reconstruction** (`optical_flow_level.comp`, `flow_refine.comp`, `synthesize_frame.comp`, `synthesize_multiframe.comp`): added texture-adaptive regularization in flat regions, symmetric `vFg`/`vBg` layer verification with round-trip forward-backward occlusion checks, and RGB-verified candidate selection in the progressive fallback—fixing "hollow" foreground objects and cleaner disocclusion seams.
+- **Improved high-resolution & Performance Mode motion tracking** (`framegen_engine.cpp`, `scd_divergence.comp`, `rcas_sharpen.comp`): raised the Performance Mode flow grid cap from 320 px to 384 px with resolution-adaptive search radius scaling, calibrated global camera-pan confidence (`scd_global_flow_conf`) for 3D parallax + HUD scenes, and damped RCAS sharpening along broken/occluded flow seams to prevent ringing.
+- **Complete Decky ZIP packaging** (`package_decky_zip.py`): ensures all bundled OptiScaler binaries, `py_modules`, and `assets` are always packaged alongside `libvkfgr_layer.so`.
+
+</details>
+
 <details>
 <summary><b>What's New in V.0.953</b></summary>
 
@@ -46,7 +56,7 @@ To avoid overloading the system—especially when using high resolutions on mode
 ### Option 1: One-Line Terminal Install (Recommended)
 
 ```bash
-curl -L https://github.com/IoannesC/VKFGR/releases/latest/download/VKFGR-v.0.953.zip -o /tmp/vkfgr-plugin.zip && \
+curl -L https://github.com/IoannesC/VKFGR/releases/latest/download/VKFGR-v.0.960.zip -o /tmp/vkfgr-plugin.zip && \
 sudo unzip -o /tmp/vkfgr-plugin.zip -d ~/homebrew/plugins && \
 rm /tmp/vkfgr-plugin.zip && \
 sudo systemctl restart plugin_loader
@@ -54,7 +64,7 @@ sudo systemctl restart plugin_loader
 
 ### Option 2: Install from ZIP in Decky Loader
 
-1. Download `VKFGR-v.0.953.zip` from [GitHub Releases](https://github.com/IoannesC/VKFGR/releases/latest).
+1. Download `VKFGR-v.0.960.zip` from [GitHub Releases](https://github.com/IoannesC/VKFGR/releases/latest).
 2. In Gaming Mode, open **Decky Loader → Settings → Developer → Install Plugin from ZIP**.
 3. Select the downloaded ZIP file.
 

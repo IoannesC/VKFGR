@@ -1136,7 +1136,7 @@ function VkfgrPanel() {
 
 export default definePlugin(() => ({
   name: "VKFGR",
-  titleView: <div className={staticClasses.Title}>VKFGR v.0.953</div>,
+  titleView: <div className={staticClasses.Title}>VKFGR v.0.960</div>,
   content: <VkfgrPanel />,
   icon: <VkfgrIcon />,
 }));

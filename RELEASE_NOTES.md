@@ -1,3 +1,21 @@
+## VKFGR v.0.960
+
+### Frame Synthesis & Disocclusion Quality
+- **Eliminated 50% grey ghost bands on high-contrast silhouettes & saturated lamps** (`synthesize_frame.comp`, `synthesize_multiframe.comp`): refined `flashKeepMid` so moving dark geometry against bright sky or moving blown-out ceiling lights no longer trigger false illumination-jump blending.
+- **Symmetric 3D layer verification & round-trip occlusion checks** (`synthesize_frame.comp`, `synthesize_multiframe.comp`): verifies both `vFg` and `vBg` layers symmetrically, checks forward-backward endpoint cost/round-trip consistency, and prevents unverified fallback vectors from stamping background/sky onto moving foreground objects.
+- **RGB-verified progressive fallback** (`synthesize_frame.comp`, `synthesize_multiframe.comp`): evaluates candidate motion vectors (neighbors, global pan, zero) by actual warped RGB agreement rather than raw `flow.z`, preserving solid foreground geometry during fast motion.
+
+### Optical Flow & High-Resolution Tracking
+- **Texture-adaptive flat-region regularization** (`optical_flow_level.comp`, `flow_refine.comp`): prevents distant flat sky/wall patches from matching as cheaply as local small-motion objects, eliminating "hollow" foreground artifacts.
+- **Higher Performance Mode flow cap & adaptive search radius** (`framegen_engine.cpp`): raised Performance Mode flow grid cap from 320 px to 384 px with resolution-adaptive `searchRadius` boost for 1600p/4K displays.
+- **Calibrated global camera-pan confidence** (`scd_divergence.comp`): tuned relative improvement threshold so genuine 3D camera pans with HUD/parallax reliably activate the global motion prior.
+- **Seam-aware RCAS damping** (`rcas_sharpen.comp`): attenuates sharpening along high-cost occluded flow seams to prevent ringing.
+
+### Packaging
+- **Complete Decky ZIP packaging** (`package_decky_zip.py`): includes all bundled OptiScaler binaries (`bin/`), `py_modules/`, and `assets/` alongside `libvkfgr_layer.so`.
+
+---
+
 ## VKFGR v.0.953
 
 ### Optical Flow

@@ -1,12 +1,12 @@
 {
   "name": "VKFGR",
   "author": "IoannesC",
-  "version": "0.953",
+  "version": "0.960",
   "flags": [],
   "api_version": 1,
   "publish": {
     "tags": ["vulkan", "framegen", "optical-flow", "upscaler", "performance", "hdr"],
-    "description": "VKFGR v.0.953 — Hardware-agnostic native Linux Vulkan Frame Generation (2x-6x, Dynamic MFG, Global-Pan Optical Flow + Census, Adaptive Low-FPS Clamp, HDR16F/HDR10 & PipeWire Audio Guard v2).",
+    "description": "VKFGR v.0.960 — Hardware-agnostic native Linux Vulkan Frame Generation (2x-6x, Dynamic MFG, Global-Pan Optical Flow + Census, Adaptive Low-FPS Clamp, HDR16F/HDR10 & PipeWire Audio Guard v2).",
     "image": ""
   }
 }
